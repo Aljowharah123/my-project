@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --baby-pink: #f8d7da;
+            --light-pink: #f9c2c9;
+            --soft-pink: #f4a6b3;
+            --white: #ffffff;
+            --off-white: #fefefe;
+            --light-gray: #f5f5f5;
+            --text-color: #555;
+            --heading-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* الترويسة */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--soft-pink);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-left: 8px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 400;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--soft-pink);
+            background-color: var(--baby-pink);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icons a {
+            color: var(--text-color);
+            font-size: 18px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .header-icons a:hover {
+            color: var(--soft-pink);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--soft-pink);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* الأقسام */
+        section {
+            display: none;
+            padding: 80px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            background: linear-gradient(135deg, var(--baby-pink) 0%, var(--white) 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: var(--heading-color);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--soft-pink);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 400;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--light-pink);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--soft-pink);
+            color: var(--soft-pink);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--soft-pink);
+            color: white;
+        }
+
+        /* قسم المنتجات */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--heading-color);
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: var(--baby-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--heading-color);
+            font-weight: 400;
+        }
+
+        .product-info p {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--soft-pink);
+            font-size: 18px;
+        }
+
+        .add-to-cart {
+            background-color: var(--baby-pink);
+            color: var(--soft-pink);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--light-pink);
+            color: white;
+        }
+
+        /* قسم الخدمات */
+        .services {
+            background-color: var(--light-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: var(--soft-pink);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--heading-color);
+            font-weight: 400;
+        }
+
+        /* قسم عنا */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            height: 400px;
+            background-color: var(--baby-pink);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--heading-color);
+            font-weight: 300;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h4 {
+            font-size: 32px;
+            color: var(--soft-pink);
+            margin-bottom: 5px;
+        }
+
+        /* قسم الاتصال */
+        .contact {
+            background-color: var(--light-gray);
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--heading-color);
+            font-weight: 300;
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--baby-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-pink);
+            margin-left: 15px;
+        }
+
+        .contact-form {
+            flex: 1;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--heading-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* سلة التسوق */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1001;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-header h3 {
+            color: var(--heading-color);
+            font-weight: 400;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h4 {
+            color: var(--heading-color);
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+
+        .cart-item-price {
+            color: var(--soft-pink);
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .quantity-btn {
+            background: var(--baby-pink);
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .cart-total {
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+
+        .cart-total h4 {
+            color: var(--heading-color);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* نموذج بيانات العميل */
+        .customer-form {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .customer-form h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--heading-color);
+            font-weight: 400;
+        }
+
+        /* فاتورة الطلب */
+        .invoice {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--baby-pink);
+        }
+
+        .invoice-header h2 {
+            color: var(--soft-pink);
+            margin-bottom: 10px;
+        }
+
+        .invoice-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .invoice-items {
+            margin-bottom: 30px;
+        }
+
+        .invoice-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .invoice-total {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--baby-pink);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .invoice-total h3 {
+            color: var(--heading-color);
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .success-message i {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: var(--heading-color);
+            margin-bottom: 15px;
+        }
+
+        /* التذييل */
+        footer {
+            background-color: var(--white);
+            padding: 50px 0 20px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--heading-color);
+            font-weight: 400;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--soft-pink);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--baby-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-pink);
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--soft-pink);
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: var(--text-color);
+            font-size: 14px;
+        }
+
+        .text-center {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .about-content,
+            .contact-content {
+                flex-direction: column;
+            }
+
+            .about-img {
+                height: 250px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .invoice-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showSection('home')">
+                    <i class="fas fa-spa"></i>
+                    Lilium
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" onclick="showSection('home')">الرئيسية</a></li>
+                        <li><a href="#" class="nav-link" onclick="showSection('products')">منتجاتنا</a></li>
+                        <li><a href="#" class="nav-link" onclick="showSection('services')">خدماتنا</a></li>
+                        <li><a href="#" class="nav-link" onclick="showSection('about')">عن المتجر</a></li>
+                        <li><a href="#" class="nav-link" onclick="showSection('contact')">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+                <div class="header-icons">
+                    <a href="#"><i class="fas fa-search"></i></a>
+                    <a href="#" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="#"><i class="fas fa-user"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- سلة التسوق -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- سيتم إضافة العناصر هنا عبر JavaScript -->
+        </div>
+        <div class="cart-total">
+            <h4>المجموع: <span id="cart-total-price">0</span> ر.س</h4>
+            <button class="btn checkout-btn" onclick="startCheckout()">إتمام الشراء</button>
+        </div>
+    </div>
+
+    <!-- الواجهات -->
+    
+    <!-- الواجهة الرئيسية -->
+    <section id="home" class="active">
+        <div class="hero">
+            <div class="container">
+                <h1>زين حياتك بلمسة من الجمال</h1>
+                <p>اكتشف تشكيلتنا الفريدة من الورد الطبيعي والفاخر، مختارة بعناية لتضفي البهجة والجمال على كل مناسبة.</p>
+                <button class="btn" onclick="showSection('products')">تسوق الآن</button>
+            </div>
+        </div>
+
+        <div class="products">
+            <div class="container">
+                <div class="section-title">
+                    <h2>منتجاتنا المميزة</h2>
+                    <p>تشكيلة مختارة من أجمل الورود الطبيعية والعطور الفاخرة</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://th.bing.com/th/id/R.4209d55661e81e4af76aac0247a64f23?rik=bT0gt1HCAG9u0A&pid=ImgRaw&r=0" alt="باقة الورد الأحمر">
+                        </div>
+                        <div class="product-info">
+                            <h3>باقة الورد الأحمر</h3>
+                            <p>باقة فاخرة من الورد الأحمر الطازج، مثالية للتعبير عن مشاعر الحب والإعجاب.</p>
+                            <div class="product-price">
+                                <span class="price">120 ر.س</span>
+                                <button class="add-to-cart" onclick="addToCart(1, 'باقة الورد الأحمر', 120, 'https://th.bing.com/th/id/R.4209d55661e81e4af76aac0247a64f23?rik=bT0gt1HCAG9u0A&pid=ImgRaw&r=0')">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.klrVTax9yJngOgR-Fa5vUAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="باقة التوليب">
+                        </div>
+                        <div class="product-info">
+                            <h3>باقة التوليب</h3>
+                            <p>توليب بألوان متنوعة وجميلة، تعبر عن الأناقة والجمال في أبسط الصور.</p>
+                            <div class="product-price">
+                                <span class="price">85 ر.س</span>
+                                <button class="add-to-cart" onclick="addToCart(2, 'باقة التوليب', 85, 'https://tse1.mm.bing.net/th/id/OIP.klrVTax9yJngOgR-Fa5vUAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.fTN02ytNrpjeuNa6qoRTZQHaLX?rs=1&pid=ImgDetMain&o=7&rm=3" alt="باقة الأوركيد">
+                        </div>
+                        <div class="product-info">
+                            <h3>باقة الأوركيد</h3>
+                            <p>زهور الأوركيد الفاخرة، رمز الأناقة والجمال التي تدوم طويلاً.</p>
+                            <div class="product-price">
+                                <span class="price">150 ر.س</span>
+                                <button class="add-to-cart" onclick="addToCart(3, 'باقة الأوركيد', 150, 'https://tse1.mm.bing.net/th/id/OIP.fTN02ytNrpjeuNa6qoRTZQHaLX?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-outline" onclick="showSection('products')">عرض جميع المنتجات</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>خدماتنا</h2>
+                    <p>نقدم لكم مجموعة من الخدمات المميزة لتلبية جميع احتياجاتكم</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>توصيل سريع</h3>
+                        <p>نوفر خدمة التوصيل السريع خلال 24 ساعة لضمان وصول الورد طازجاً وجميلاً.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-gift"></i>
+                        <h3>تغليف هدايا</h3>
+                        <p>خدمة تغليف الهدايا بتصميمات فريدة تناسب جميع المناسبات والأذواق.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-palette"></i>
+                        <h3>تصميم مخصص</h3>
+                        <p>نصمم باقات خاصة حسب طلبك، لنضمن أنها تعبر عن مشاعرك بدقة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة المنتجات -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>جميع المنتجات</h2>
+                <p>اكتشف تشكيلتنا الواسعة من الورود والزهور الطبيعية</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://th.bing.com/th/id/R.4209d55661e81e4af76aac0247a64f23?rik=bT0gt1HCAG9u0A&pid=ImgRaw&r=0" alt="باقة الورد الأحمر">
+                    </div>
+                    <div class="product-info">
+                        <h3>باقة الورد الأحمر</h3>
+                        <p>باقة فاخرة من الورد الأحمر الطازج، مثالية للتعبير عن مشاعر الحب والإعجاب.</p>
+                        <div class="product-price">
+                            <span class="price">120 ر.س</span>
+                            <button class="add-to-cart" onclick="addToCart(1, 'باقة الورد الأحمر', 120, 'https://th.bing.com/th/id/R.4209d55661e81e4af76aac0247a64f23?rik=bT0gt1HCAG9u0A&pid=ImgRaw&r=0')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.klrVTax9yJngOgR-Fa5vUAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="باقة التوليب">
+                    </div>
+                    <div class="product-info">
+                        <h3>باقة التوليب</h3>
+                        <p>توليب بألوان متنوعة وجميلة، تعبر عن الأناقة والجمال في أبسط الصور.</p>
+                        <div class="product-price">
+                            <span class="price">85 ر.س</span>
+                            <button class="add-to-cart" onclick="addToCart(2, 'باقة التوليب', 85, 'https://tse1.mm.bing.net/th/id/OIP.klrVTax9yJngOgR-Fa5vUAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.fTN02ytNrpjeuNa6qoRTZQHaLX?rs=1&pid=ImgDetMain&o=7&rm=3" alt="باقة الأوركيد">
+                    </div>
+                    <div class="product-info">
+                        <h3>باقة الأوركيد</h3>
+                        <p>زهور الأوركيد الفاخرة، رمز الأناقة والجمال التي تدوم طويلاً.</p>
+                        <div class="product-price">
+                            <span class="price">150 ر.س</span>
+                            <button class="add-to-cart" onclick="addToCart(3, 'باقة الأوركيد', 150, 'https://tse1.mm.bing.net/th/id/OIP.fTN02ytNrpjeuNa6qoRTZQHaLX?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://www.fnp.ae/images/pr/saudi-arabia/l/v20230224173543/50-valentine-roses-bouquet-and-cake_1.jpg" alt="باقة الحب">
+                    </div>
+                    <div class="product-info">
+                        <h3>باقة الحب</h3>
+                        <p>باقة رومانسية تجمع بين الورد الأحمر والورود البيضاء، تعبر عن الحب الخالص.</p>
+                        <div class="product-price">
+                            <span class="price">200 ر.س</span>
+                            <button class="add-to-cart" onclick="addToCart(4, 'باقة الحب', 200, 'https://www.fnp.ae/images/pr/saudi-arabia/l/v20230224173543/50-valentine-roses-bouquet-and-cake_1.jpg')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://imagecdn.prod.floward.com/web/Files/thumPro/03a16119-f4d3-4c00-8308-36cc57fb5a6e.jpg?w=600&auto=format" alt="باقة زهور الليليوم">
+                    </div>
+                    <div class="product-info">
+                        <h3>باقة زهور الليليوم</h3>
+                        <p>زهور الليليوم الجميلة برائحتها العطرة وألوانها الزاهية، تمنحك شعوراً بالرفاهية.</p>
+                        <div class="product-price">
+                            <span class="price">180 ر.س</span>
+                            <button class="add-to-cart" onclick="addToCart(5, 'باقة زهور الليليوم', 180, 'https://imagecdn.prod.floward.com/web/Files/thumPro/03a16119-f4d3-4c00-8308-36cc57fb5a6e.jpg?w=600&auto=format')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة الخدمات -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتنا المتكاملة</h2>
+                <p>نقدم مجموعة متنوعة من الخدمات لتلبية جميع احتياجاتكم</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>توصيل سريع</h3>
+                    <p>نوفر خدمة التوصيل السريع خلال 24 ساعة لضمان وصول الورد طازجاً وجميلاً.</p>
+                    <ul style="text-align: right; margin-top: 15px; padding-right: 20px;">
+                        <li>توصيل مجاني للطلبات فوق 200 ر.س</li>
+                        <li>توصيل في نفس اليوم داخل المدينة</li>
+                        <li>تتبع الطلب عبر الإنترنت</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>تغليف هدايا</h3>
+                    <p>خدمة تغليف الهدايا بتصميمات فريدة تناسب جميع المناسبات والأذواق.</p>
+                    <ul style="text-align: right; margin-top: 15px; padding-right: 20px;">
+                        <li>تصميمات حصرية ومناسبة لكل مناسبة</li>
+                        <li>إضافة بطاقات تهنئة مخصصة</li>
+                        <li>خيارات متعددة لألوان وأشكال التغليف</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>تصميم مخصص</h3>
+                    <p>نصمم باقات خاصة حسب طلبك، لنضمن أنها تعبر عن مشاعرك بدقة.</p>
+                    <ul style="text-align: right; margin-top: 15px; padding-right: 20px;">
+                        <li>استشارات مجانية مع مصممي الزهور</li>
+                        <li>تصميم باقات حسب الميزانية</li>
+                        <li>خيارات متعددة للزهور والإضافات</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة عن المتجر -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>عن متجر Lilium</h2>
+                <p>قصة شغفنا بالجمال والطبيعة</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>قصتنا</h2>
+                    <p>بدأت رحلة Lilium في عام 2015 بشغف واحد: جعل الجمال في متناول الجميع. ما بدأ كمشروع صغير تحول إلى متجر رائد في مجال الزهور والورود الطبيعية.</p>
+                    
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون الوجهة الأولى لكل من يبحث عن الجمال والأناقة في عالم الزهور، من خلال تقديم منتجات عالية الجودة وخدمات استثنائية.</p>
+                    
+                    <h3>رسالتنا</h3>
+                    <p>إضافة لمسة من الجمال والبهجة إلى حياة عملائنا من خلال زهور طازجة وترتيبات إبداعية تعبر عن المشاعر بأفضل صورة.</p>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <h4>+5000</h4>
+                            <p>عميل سعيد</p>
+                        </div>
+                        <div class="stat">
+                            <h4>+8</h4>
+                            <p>سنوات من الخبرة</p>
+                        </div>
+                        <div class="stat">
+                            <h4>+100</h4>
+                            <p>نوع من الزهور</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="متجر Lilium">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة الاتصال -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>اتصل بنا</h2>
+                <p>يسعدنا تواصلكم معنا لأي استفسار أو طلب خاص</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>ابق على تواصل</h2>
+                    <p>نحن هنا لمساعدتك في اختيار الورد المثالي لكل مناسبة. لا تتردد في التواصل معنا.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>عنوان المتجر</h4>
+                                <p>شارع الورود، الرياض، المملكة العربية السعودية</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>هاتف</h4>
+                                <p>+966 12 345 6789</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>البريد الإلكتروني</h4>
+                                <p>info@lilium.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>ساعات العمل</h4>
+                                <p>الأحد - الخميس: 9 ص - 10 م<br>الجمعة - السبت: 4 م - 11 م</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>أرسل لنا رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">الموضوع</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة إتمام الشراء -->
+    <section id="checkout">
+        <div class="container">
+            <div class="section-title">
+                <h2>إتمام الطلب</h2>
+                <p>يرجى تعبئة بياناتك الشخصية لإتمام عملية الشراء</p>
+            </div>
+            <div class="customer-form">
+                <h3>بيانات العميل</h3>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="customer-name">الاسم الكامل *</label>
+                        <input type="text" id="customer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">رقم الهاتف *</label>
+                        <input type="tel" id="customer-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-email">البريد الإلكتروني *</label>
+                        <input type="email" id="customer-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-address">عنوان التوصيل</label>
+                        <textarea id="customer-address" placeholder="اختياري"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-notes">ملاحظات إضافية</label>
+                        <textarea id="customer-notes" placeholder="ملاحظات خاصة بالطلب (اختياري)"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">تأكيد الطلب وإظهار الفاتورة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة تأكيد الطلب -->
+    <section id="order-confirmation">
+        <div class="container">
+            <div class="success-message">
+                <i class="fas fa-check-circle"></i>
+                <h2>تم تأكيد طلبك بنجاح!</h2>
+                <p>شكراً لثقتك بنا. تم استلام طلبك وسيتم تجهيزه في أقرب وقت.</p>
+                <div class="text-center" style="margin-top: 30px;">
+                    <button class="btn" onclick="showSection('home')">العودة للرئيسية</button>
+                    <button class="btn btn-outline" onclick="showSection('invoice')" style="margin-right: 10px;">عرض الفاتورة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة الفاتورة -->
+    <section id="invoice">
+        <div class="container">
+            <div class="invoice" id="invoice-content">
+                <div class="invoice-header">
+                    <h2>فاتورة طلب</h2>
+                    <p>Lilium - متجر الورد الفاخر</p>
+                    <p>رقم الفاتورة: <span id="invoice-number">0001</span></p>
+                    <p>تاريخ الطلب: <span id="order-date"></span></p>
+                </div>
+                
+                <div class="invoice-details">
+                    <div>
+                        <h4>بيانات العميل:</h4>
+                        <p id="invoice-customer-name"></p>
+                        <p id="invoice-customer-phone"></p>
+                        <p id="invoice-customer-email"></p>
+                        <p id="invoice-customer-address"></p>
+                    </div>
+                    <div>
+                        <h4>معلومات المتجر:</h4>
+                        <p>Lilium</p>
+                        <p>شارع الورود، الرياض</p>
+                        <p>هاتف: +966 12 345 6789</p>
+                        <p>البريد: info@lilium.com</p>
+                    </div>
+                </div>
+                
+                <div class="invoice-items">
+                    <h4>المنتجات المطلوبة:</h4>
+                    <div id="invoice-items-list">
+                        <!-- سيتم إضافة العناصر هنا -->
+                    </div>
+                </div>
+                
+                <div class="invoice-total">
+                    <h3>المجموع الكلي: <span id="invoice-total">0</span> ر.س</h3>
+                    <p>شكراً لاختيارك Lilium</p>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 30px;">
+                <button class="btn" onclick="showSection('home')">العودة للرئيسية</button>
+                <button class="btn btn-outline" onclick="window.print()" style="margin-right: 10px;">طباعة الفاتورة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Lilium</h3>
+                    <p>متجرنا يقدم أجمل تشكيلة من الورود والزهور الطبيعية، مختارة بعناية لتضفي البهجة والجمال على حياتك.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')">الرئيسية</a></li>
+                        <li><a href="#" onclick="showSection('products')">منتجاتنا</a></li>
+                        <li><a href="#" onclick="showSection('services')">خدماتنا</a></li>
+                        <li><a href="#" onclick="showSection('about')">عن المتجر</a></li>
+                        <li><a href="#" onclick="showSection('contact')">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>الفئات</h3>
+                    <ul>
+                        <li><a href="#" onclick="showSection('products')">ورود طبيعية</a></li>
+                        <li><a href="#" onclick="showSection('products')">باقات جاهزة</a></li>
+                        <li><a href="#" onclick="showSection('products')">نباتات منزلية</a></li>
+                        <li><a href="#" onclick="showSection('products')">هدايا وورود</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اشترك في نشرتنا</h3>
+                    <p>اشترك لتصلك آخر العروض والتخفيضات</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="بريدك الإلكتروني" required>
+                        <button type="submit" class="btn">اشتراك</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 Lilium</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات سلة التسوق
+        let cart = [];
+        let cartCount = 0;
+        let cartTotal = 0;
+        let currentOrder = null;
+
+        // دالة للتبديل بين الواجهات
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick') === `showSection('${sectionId}')`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            window.scrollTo(0, 0);
+        }
+
+        // دالة إضافة منتج إلى السلة
+        function addToCart(id, name, price, image) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            openCart();
+            
+            // إشعار بإضافة المنتج
+            alert(`تم إضافة ${name} إلى سلة التسوق!`);
+        }
+
+        // دالة تحديث السلة
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCountElement = document.querySelector('.cart-count');
+            const cartTotalElement = document.getElementById('cart-total-price');
+            
+            // تحديث عدد العناصر
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCountElement.textContent = cartCount;
+            
+            // تحديث المجموع
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            cartTotalElement.textContent = cartTotal;
+            
+            // تحديث قائمة العناصر
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #999;">سلة التسوق فارغة</p>';
+                return;
+            }
+            
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-img">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <div class="cart-item-price">${item.price} ر.س</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">حذف</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+        }
+
+        // دالة تحديث الكمية
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // دالة حذف منتج من السلة
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        // دالة فتح السلة
+        function openCart() {
+            document.getElementById('cart-sidebar').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        // دالة إغلاق السلة
+        function closeCart() {
+            document.getElementById('cart-sidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // بدء عملية الشراء
+        function startCheckout() {
+            if (cart.length === 0) {
+                alert('سلة التسوق فارغة!');
+                return;
+            }
+            
+            closeCart();
+            showSection('checkout');
+        }
+
+        // دالة إتمام الشراء وعرض الفاتورة
+        function completeOrder(customerData) {
+            // إنشاء رقم طلب عشوائي
+            const orderNumber = 'ORD' + Date.now().toString().slice(-6);
+            
+            // حفظ بيانات الطلب
+            currentOrder = {
+                orderNumber: orderNumber,
+                customer: customerData,
+                items: [...cart],
+                total: cartTotal,
+                date: new Date().toLocaleDateString('ar-SA')
+            };
+            
+            // عرض تأكيد الطلب
+            showSection('order-confirmation');
+            
+            // إعداد الفاتورة
+            generateInvoice();
+            
+            // إرسال البيانات إلى الخادم (يمكنك إضافة كود AJAX هنا)
+            sendOrderToServer(currentOrder);
+            
+            // تفريغ السلة
+            cart = [];
+            updateCart();
+        }
+
+        // إنشاء الفاتورة
+        function generateInvoice() {
+            if (!currentOrder) return;
+            
+            // تحديث بيانات الفاتورة
+            document.getElementById('invoice-number').textContent = currentOrder.orderNumber;
+            document.getElementById('order-date').textContent = currentOrder.date;
+            document.getElementById('invoice-customer-name').textContent = currentOrder.customer.name;
+            document.getElementById('invoice-customer-phone').textContent = currentOrder.customer.phone;
+            document.getElementById('invoice-customer-email').textContent = currentOrder.customer.email;
+            document.getElementById('invoice-customer-address').textContent = currentOrder.customer.address || 'لم يتم تحديد العنوان';
+            document.getElementById('invoice-total').textContent = currentOrder.total;
+            
+            // إضافة العناصر إلى الفاتورة
+            const invoiceItems = document.getElementById('invoice-items-list');
+            invoiceItems.innerHTML = '';
+            
+            currentOrder.items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'invoice-item';
+                itemElement.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <div>الكمية: ${item.quantity} × ${item.price} ر.س</div>
+                    </div>
+                    <div>${item.price * item.quantity} ر.س</div>
+                `;
+                invoiceItems.appendChild(itemElement);
+            });
+        }
+
+        // إرسال الطلب إلى الخادم (محاكاة)
+        function sendOrderToServer(orderData) {
+            // هنا يمكنك إضافة كود AJAX لإرسال البيانات إلى PHP
+            console.log('إرسال بيانات الطلب إلى الخادم:', orderData);
+            
+            // محاكاة الإرسال الناجح
+            setTimeout(() => {
+                console.log('تم حفظ الطلب في قاعدة البيانات');
+            }, 1000);
+        }
+
+        // إضافة المستمعين للأحداث
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث السلة عند التحميل
+            updateCart();
+            
+            // إضافة مستمعين لأزرار السلة
+            document.getElementById('cart-icon').addEventListener('click', openCart);
+            document.getElementById('close-cart').addEventListener('click', closeCart);
+            document.getElementById('overlay').addEventListener('click', closeCart);
+            
+            // منع إغلاق السلة عند النقر داخلها
+            document.getElementById('cart-sidebar').addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+
+            // نموذج إتمام الشراء
+            const checkoutForm = document.getElementById('checkout-form');
+            if (checkoutForm) {
+                checkoutForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const customerData = {
+                        name: document.getElementById('customer-name').value,
+                        phone: document.getElementById('customer-phone').value,
+                        email: document.getElementById('customer-email').value,
+                        address: document.getElementById('customer-address').value,
+                        notes: document.getElementById('customer-notes').value
+                    };
+                    
+                    completeOrder(customerData);
+                });
+            }
+
+            // تفاعل نموذج الاتصال
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('شكراً لك! تم إرسال رسالتك بنجاح وسنقوم بالرد عليك قريباً.');
+                    contactForm.reset();
+                });
+            }
+
+            // تفاعل نموذج الاشتراك
+            const subscribeForms = document.querySelectorAll('.subscribe-form');
+            subscribeForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('شكراً لك! تم اشتراكك في نشرتنا البريدية.');
+                    form.reset();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
